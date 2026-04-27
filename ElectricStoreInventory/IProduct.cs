@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace ElectricStoreInventory
 {
-    internal interface IProduct
+    public interface IProduct
     {
+        string ProductName { get; set; }
+        int ProductId { get; set; }
+        int Quantity { get; set; }
+        double Price { get; set; }
     }
 }

@@ -11,18 +11,27 @@ namespace ElectricStoreInventory
         public string ProductName { get; set; }
         public string Brand { get; set; }
         public int ProductId { get; set; }
-        public int Quantity { get; set; }
         public double Price { get; set; }
         public string Model { get; set; }
+        public string OperatingSystem { get; set; }
+        public string CPU { get; set; }
+        public int Storage {  get; set; }
 
-        public Laptops(string pName, string brand, int pId, int quantity, double price, string model) 
+        public Laptops(string pName, string brand, int pId, double price, string model, string oSystem, string cpu, int storage) 
         {
             ProductName = pName;
             Brand = brand;
             ProductId = pId;
-            Quantity = quantity;
             Price = price;
             Model = model;
+            OperatingSystem = oSystem;
+            CPU = cpu;
+            Storage = storage;
+        }
+
+        public void DisplayProduct()
+        {
+
         }
 
 

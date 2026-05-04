@@ -10,6 +10,7 @@ namespace ElectricStoreInventory
     {
         static void Main(string[] args)
         {
+            
         }
     }
 }

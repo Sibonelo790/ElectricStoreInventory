@@ -83,7 +83,7 @@ namespace ElectricStoreInventory
                    "or Z to quit");
                     options = Console.ReadLine();
 
-                    if (options == "1")
+                    if (options == "1") //If user chose phones
                     {
                         string options1 = "";
 
@@ -95,17 +95,79 @@ namespace ElectricStoreInventory
                         switch (options1)
                         {
                             case "1":
-                                foreach(var phone in phoneList)
+                                foreach (var phone in phoneList)
                                 {
                                     phone.DisplayProduct();
                                 }
                                 break;
 
                             case "2":
-                                AddProducts<Phones>(phoneList, options1);
+                                AddProducts<Phones>(phoneList, options);
+                                break;
+                            case "3":
+                                Console.WriteLine("Enter the product id of the product you wish to delete: ");
+                                int productId = int.Parse(Console.ReadLine());
+                                DeleteProducts<Phones>(phoneList, options, productId);
                                 break;
                         }
-                        
+                    }
+
+                        if(options == "2") //If user chose laptops
+                        {
+                            string loptions = "";
+
+                            Console.WriteLine("1. Display product details\n" +
+                                "2. Add a product\n" +
+                                "3. Delete a product");
+
+                            loptions = Console.ReadLine();
+                            switch (loptions)
+                            {
+                                case "1":
+                                    foreach (var laptop in laptopList)
+                                    {
+                                        laptop.DisplayProduct();
+                                    }
+                                    break;
+
+                                case "2":
+                                    AddProducts<Laptops>(laptopList, options);
+                                    break;
+                                case "3":
+                                    Console.WriteLine("Enter the product id of the product you wish to delete: ");
+                                    int productId = int.Parse(Console.ReadLine());
+                                    DeleteProducts<Laptops>(laptopList, options, productId);
+                                    break;
+                            }   
+                        }
+
+                    if (options == "3") //If user chose TVs
+                    {
+                        string toptions = "";
+
+                        Console.WriteLine("1. Display product details\n" +
+                            "2. Add a product\n" +
+                            "3. Delete a product");
+
+                        toptions = Console.ReadLine();
+                        switch (toptions)
+                        {
+                            case "1":
+                                foreach (var tv in tvList)
+                                {
+                                    tv.DisplayProduct();
+                                }
+                                break;
+
+                            case "2":
+                                AddProducts<Television>(tvList, options);
+                                break;
+                            case "3":
+                                Console.WriteLine("Enter the product id of the product you wish to delete: ");
+                                int productId = int.Parse(Console.ReadLine());
+                                DeleteProducts<Television>(tvList, options, productId);
+                                break;
+                        }
                     }
                 }
                
@@ -236,6 +298,25 @@ namespace ElectricStoreInventory
                 default:
                     Console.WriteLine("Incorrect input!");
                     break;
+            }
+        }
+
+        //Generic method to delete products
+        public static void DeleteProducts<T>(List<T> products,string options, int productID) where T : IProduct
+        {
+            for (int i = 0; i < products.Count; i++)
+            {
+                if (products[i].ProductId == productID)
+                {
+                    products.RemoveAt(i);
+                    Console.WriteLine($"Product of product id: {productID} has been successfully deleted!");
+                }
+                else
+                {
+                    Console.WriteLine("Product not found!");
+                }
+
+
             }
         }
     }

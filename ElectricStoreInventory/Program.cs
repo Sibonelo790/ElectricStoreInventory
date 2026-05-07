@@ -11,9 +11,9 @@ namespace ElectricStoreInventory
     {
         static void Main(string[] args)
         {
-            string? username = "";
-            string? password = "";
-            string options = null;
+            string username = "";
+            string password = "";
+            string options = "";
 
             //Mock details of users for login
             List<Login> auth = new List<Login>
@@ -51,10 +51,10 @@ namespace ElectricStoreInventory
                 "Login: ");
 
             Console.WriteLine("Please enter your username: ");
-            username = Console.ReadLine();
+            username = Console.ReadLine() ?? "";
 
             Console.WriteLine("Please enter your password: ");
-            password = Console.ReadLine();
+            password = Console.ReadLine() ?? "";
 
             bool isAuthenticated = false;
 
@@ -74,14 +74,14 @@ namespace ElectricStoreInventory
                 Console.WriteLine("Welcome to the system!");
                 // Start your inventory logic here...
 
-                while(options != "Z")
+                while(options.ToLower() != "z")
                 {
                     Console.WriteLine("Choose type of product\n" +
                    "1. Phones\n" +
                    "2. Laptops\n" +
                    "3. TV\n" +
                    "or Z to quit");
-                    options = Console.ReadLine();
+                    options = Console.ReadLine() ?? "";
 
                     if (options == "1") //If user chose phones
                     {
@@ -91,14 +91,11 @@ namespace ElectricStoreInventory
                             "2. Add a product\n" +
                             "3. Delete a product");
 
-                        options1 = Console.ReadLine();
+                        options1 = Console.ReadLine() ?? "";
                         switch (options1)
                         {
                             case "1":
-                                foreach (var phone in phoneList)
-                                {
-                                    phone.DisplayProduct();
-                                }
+                                foreach (var phone in phoneList) phone.DisplayProduct();
                                 break;
 
                             case "2":
@@ -106,8 +103,11 @@ namespace ElectricStoreInventory
                                 break;
                             case "3":
                                 Console.WriteLine("Enter the product id of the product you wish to delete: ");
-                                int productId = int.Parse(Console.ReadLine());
-                                DeleteProducts<Phones>(phoneList, options, productId);
+                                
+                                if(int.TryParse(Console.ReadLine(), out int productId))
+                                {
+                                    DeleteProducts<Phones>(phoneList, options, productId);
+                                }
                                 break;
                         }
                     }
@@ -120,14 +120,11 @@ namespace ElectricStoreInventory
                                 "2. Add a product\n" +
                                 "3. Delete a product");
 
-                            loptions = Console.ReadLine();
+                            loptions = Console.ReadLine() ?? "";
                             switch (loptions)
                             {
                                 case "1":
-                                    foreach (var laptop in laptopList)
-                                    {
-                                        laptop.DisplayProduct();
-                                    }
+                                    foreach (var laptop in laptopList) laptop.DisplayProduct();
                                     break;
 
                                 case "2":
@@ -135,8 +132,10 @@ namespace ElectricStoreInventory
                                     break;
                                 case "3":
                                     Console.WriteLine("Enter the product id of the product you wish to delete: ");
-                                    int productId = int.Parse(Console.ReadLine());
-                                    DeleteProducts<Laptops>(laptopList, options, productId);
+                                    if(int.TryParse(Console.ReadLine(), out int productId))
+                                    {
+                                        DeleteProducts<Laptops>(laptopList, options, productId);
+                                    }
                                     break;
                             }   
                         }
@@ -149,7 +148,7 @@ namespace ElectricStoreInventory
                             "2. Add a product\n" +
                             "3. Delete a product");
 
-                        toptions = Console.ReadLine();
+                        toptions = Console.ReadLine() ?? "";
                         switch (toptions)
                         {
                             case "1":
@@ -164,13 +163,17 @@ namespace ElectricStoreInventory
                                 break;
                             case "3":
                                 Console.WriteLine("Enter the product id of the product you wish to delete: ");
-                                int productId = int.Parse(Console.ReadLine());
-                                DeleteProducts<Television>(tvList, options, productId);
+                                if(int.TryParse(Console.ReadLine(), out int productId))
+                                {
+                                    DeleteProducts<Television>(tvList, options, productId);
+                                }
                                 break;
                         }
                     }
+
+                    Console.WriteLine("Enter Z to quit or any other key to continue...");
+                    options = Console.ReadLine() ?? "";
                 }
-               
             }
             else
             {
@@ -190,28 +193,28 @@ namespace ElectricStoreInventory
                     Console.WriteLine("\n--- Add a New Phone ---");
 
                     Console.Write("Enter Product Name: ");
-                    string name = Console.ReadLine();
+                    string name = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Product ID (Integer): ");
-                    int id = int.Parse(Console.ReadLine());
+                    int id = int.Parse(Console.ReadLine() ?? "0");
 
                     Console.Write("Enter Price: ");
-                    double price = double.Parse(Console.ReadLine());
+                    double price = double.Parse(Console.ReadLine() ?? "0.0");
 
                     Console.Write("Enter Brand: ");
-                    string brand = Console.ReadLine();
+                    string brand = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Model: ");
-                    string model = Console.ReadLine();
+                    string model = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Network Type (e.g., 5G, LTE): ");
-                    string network = Console.ReadLine();
+                    string network = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Operating System: ");
-                    string os = Console.ReadLine();
+                    string os = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Storage Capacity (GB): ");
-                    int storage = int.Parse(Console.ReadLine());
+                    int storage = int.Parse(Console.ReadLine() ?? "0");
              
                     //Try to cast the list to List<Phones>
                     if (products is List<Phones> phoneList)
@@ -228,28 +231,28 @@ namespace ElectricStoreInventory
                     Console.WriteLine("\n--- Add a New Laptop ---");
 
                     Console.Write("Enter Product Name: ");
-                    string lName = Console.ReadLine();
+                    string lName = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Brand: ");
-                    string lBrand = Console.ReadLine();
+                    string lBrand = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Product ID: ");
-                    int lId = int.Parse(Console.ReadLine());
+                    int lId = int.Parse(Console.ReadLine() ?? "0");
 
                     Console.Write("Enter Price: ");
-                    double lPrice = double.Parse(Console.ReadLine());
+                    double lPrice = double.Parse(Console.ReadLine() ?? "0.0");
 
                     Console.Write("Enter Model: ");
-                    string lModel = Console.ReadLine();
+                    string lModel = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Operating System: ");
-                    string lOS = Console.ReadLine();
+                    string lOS = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter CPU (e.g., Intel i7, M2): ");
-                    string lCpu = Console.ReadLine();
+                    string lCpu = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Storage (GB): ");
-                    int lStorage = int.Parse(Console.ReadLine());
+                    int lStorage = int.Parse(Console.ReadLine() ?? "0");
 
                     // Instantiate and add to the list via pattern matching
                     if (products is List<Laptops> laptopList)
@@ -263,31 +266,31 @@ namespace ElectricStoreInventory
                     Console.WriteLine("\n--- Add a New Television ---");
 
                     Console.Write("Enter Product Name: ");
-                    string tName = Console.ReadLine();
+                    string tName = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Brand: ");
-                    string tBrand = Console.ReadLine();
+                    string tBrand = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Product ID: ");
-                    int tId = int.Parse(Console.ReadLine());
+                    int tId = int.Parse(Console.ReadLine() ?? "0");
 
                     Console.Write("Enter Price: ");
-                    double tPrice = double.Parse(Console.ReadLine());
+                    double tPrice = double.Parse(Console.ReadLine() ?? "0.0");
 
                     Console.Write("Enter Model: ");
-                    string tModel = Console.ReadLine();
+                    string tModel = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Display Technology (e.g., OLED, QLED): ");
-                    string tTech = Console.ReadLine();
+                    string tTech = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Resolution (e.g., 4K, 8K): ");
-                    string tRes = Console.ReadLine();
+                    string tRes = Console.ReadLine() ?? "Unknown";
 
                     Console.Write("Enter Size (inches): ");
-                    int tSize = int.Parse(Console.ReadLine());
+                    int tSize = int.Parse(Console.ReadLine() ?? "0");
 
                     Console.Write("Enter Sound Technology (e.g., Dolby Atmos): ");
-                    string tSound = Console.ReadLine();
+                    string tSound = Console.ReadLine() ?? "Unknown";
 
                     if (products is List<Television> tvList)
                     {
@@ -304,19 +307,25 @@ namespace ElectricStoreInventory
         //Generic method to delete products
         public static void DeleteProducts<T>(List<T> products,string options, int productID) where T : IProduct
         {
-            for (int i = 0; i < products.Count; i++)
+            T? itemToDelete = default;
+
+            foreach (var item in products)
             {
-                if (products[i].ProductId == productID)
+                if (item.ProductId == productID)
                 {
-                    products.RemoveAt(i);
-                    Console.WriteLine($"Product of product id: {productID} has been successfully deleted!");
+                    itemToDelete = item;
+                    break;
                 }
-                else
-                {
-                    Console.WriteLine("Product not found!");
-                }
+            }
 
-
+            if(itemToDelete != null)
+            {
+                products.Remove(itemToDelete);
+                Console.WriteLine($"Product ID: {productID} has been successfully deleted!");
+            }
+            else
+            {
+                Console.WriteLine("Product not found!");
             }
         }
     }

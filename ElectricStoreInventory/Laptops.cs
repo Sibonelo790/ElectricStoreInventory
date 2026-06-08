@@ -31,7 +31,12 @@ namespace ElectricStoreInventory
 
         public void DisplayProduct()
         {
-
+            Console.WriteLine("--------------------------------------------");
+            Console.WriteLine($"[Laptop] {Brand} {Model}");
+            Console.WriteLine($"ID: {ProductId} | Name: {ProductName}");
+            Console.WriteLine($"Price: {Price:C}");
+            Console.WriteLine($"Specs: {CPU}, {Storage}GB SSD, {OperatingSystem}");
+            Console.WriteLine("--------------------------------------------");
         }
 
 

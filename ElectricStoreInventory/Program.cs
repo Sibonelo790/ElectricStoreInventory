@@ -25,6 +25,26 @@ namespace ElectricStoreInventory
                 new Login("DemoUser", "StoreGuest")
             };
 
+            // 1. Initialize sample lists with mock data
+            List<Phones> phoneInventory = new List<Phones>
+            {
+                new Phones("Galaxy S24", 101, 799.99, "Samsung", "S24", "5G", "Android 14", 256),
+                new Phones("iPhone 15", 102, 899.99, "Apple", "Base", "5G", "iOS 17", 128)
+            };
+
+            List<Laptops> laptopInventory = new List<Laptops>
+            {
+                new Laptops("ThinkPad X1 Carbon", "Lenovo", 201, 1499.99, "Gen 11", "Windows 11", "Intel i7", 512),
+                new Laptops("MacBook Air", "Apple", 202, 1199.99, "M3", "macOS", "M3 Chip", 256)
+            };
+
+            List<Television> tvInventory = new List<Television>
+            {
+                new Television("OLED C3", "LG", 301, 1299.99, "OLED65C3", "OLED", "4K", 65, "Dolby Atmos"),
+                new Television("Bravia XR", "Sony", 302, 1599.99, "XR65X90L", "LED", "4K", 65, "Acoustic Multi-Audio")
+            };
+
+            // --- USER AUTHENTICATION SECTION ---
             Console.WriteLine("*** Electronics Inventory System ***\nLogin: ");
             //Initializing the lists
             List<Phones> phoneList = new List<Phones>
@@ -69,15 +89,76 @@ namespace ElectricStoreInventory
                 }
             }
 
+            //MAIN INTERFACE ROUTING
             if (isAuthenticated)
             {
-                Console.WriteLine("Welcome to the system!");
-                // Start your inventory logic loop here...
+                Console.WriteLine("Welcome to the electronics inventory system!");
+
+                Console.WriteLine("Enter: \n" +
+                    "1. Add products\n" +
+                    "2. Delete products");
+                string menu = Console.ReadLine() ?? "";
+
+                if(menu == "1")
+                {
+                    Console.WriteLine("Select Product Type:\n" +
+                        "1. Phones\n2. Laptops\n3. Television");
+                    string productType = Console.ReadLine() ?? "";
+
+                    switch(productType)
+                    {
+                        case "1":
+                            InventoryManager.AddProducts(phoneInventory, "1");
+                            break;
+                        case "2":
+                            InventoryManager.AddProducts(laptopInventory, "2");
+                            break;
+                        case "3":
+                            InventoryManager.AddProducts(tvInventory, "3");
+                            break;
+                        default:
+                            Console.WriteLine("Invalid product type selected.");
+                            break;
+                    }
+                }
+                else if(menu == "2")
+                {
+                    Console.WriteLine("Select Product Type:\n" +
+                       "1. Phones\n2. Laptops\n3. Television");
+                    string productType = Console.ReadLine() ?? "";
+
+                    Console.WriteLine("Enter the Product ID to delete: ");
+                    if(int.TryParse(Console.ReadLine(), out int idToDelete))
+                    {
+                        switch(productType)
+                        {
+                            case "1":
+                                InventoryManager.DeleteProducts(phoneInventory, idToDelete);
+                                break;
+                            case "2":
+                                InventoryManager.DeleteProducts(laptopInventory, idToDelete);
+                                break;
+                            case "3":
+                                InventoryManager.DeleteProducts(tvInventory, idToDelete);
+                                break;
+                            default:
+                                Console.WriteLine("Invalid product type selected.");
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid ID format. Must be an integer.");
+                    }
+                }
             }
             else
             {
                 Console.WriteLine("Access Denied: Incorrect credentials.");
             }
+
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
         }
     }
 }

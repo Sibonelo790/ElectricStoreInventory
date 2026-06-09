@@ -78,7 +78,7 @@ namespace ElectricStoreInventory
         }
 
         // Generic method to delete products
-        public static void DeleteProducts<T>(List<T> products, string options, int productID) where T : IProduct
+        public static void DeleteProducts<T>(List<T> products, int productID) where T : IProduct
         {
             T? itemToDelete = default;
 
